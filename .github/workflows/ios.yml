@@ -27,13 +27,13 @@ jobs:
           cd ios/App
           xcodebuild -project App.xcodeproj -target App \
             -configuration Release -sdk iphoneos \
-            -derivedDataPath build \
+            SYMROOT="$PWD/build" OBJROOT="$PWD/build/obj" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
 
       - name: Package unsigned .ipa
         run: |
           mkdir -p Payload
-          cp -R ios/App/build/Build/Products/Release-iphoneos/App.app Payload/
+          cp -R ios/App/build/Release-iphoneos/App.app Payload/
           zip -qr dash-ios-unsigned.ipa Payload
           ls -lh dash-ios-unsigned.ipa
 
