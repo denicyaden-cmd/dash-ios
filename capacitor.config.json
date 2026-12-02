@@ -4,7 +4,8 @@
   "webDir": "www",
   "server": {
     "url": "https://dash.cherfam.ru",
-    "cleartext": false
+    "cleartext": false,
+    "errorPath": "index.html"
   },
   "plugins": {
     "SplashScreen": {
