@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Дашборд</title>
+  <style>
+    :root { --bg:#F4F7F9; --fg:#101828; --muted:#667085; --accent:#0B7A75; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0B1220; --fg:#E7ECF3; --muted:#98A2B3; --accent:#2DD4BF; }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg); color: var(--fg);
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .box { text-align: center; max-width: 320px; padding: 24px; }
+    .dot {
+      width: 56px; height: 56px; border-radius: 18px; margin: 0 auto 18px;
+      background: var(--accent); opacity: .9;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; font-weight: 650; }
+    p { color: var(--muted); margin: 0; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity:.9 } 50% { transform: scale(.88); opacity:.55 } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="dot"></div>
+    <h1>Дашборд</h1>
+    <p id="hint">Загружаем…</p>
+  </div>
+  <script>
+    window.addEventListener('load', () => {
+      const hint = document.getElementById('hint');
+      if (!navigator.onLine) hint.textContent = 'Нет сети. Проверьте подключение.';
+    });
+    window.addEventListener('offline', () => {
+      document.getElementById('hint').textContent = 'Нет сети. Проверьте подключение.';
+    });
+  </script>
+</body>
+</html>

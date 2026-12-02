@@ -1,0 +1,20 @@
+{
+  "appId": "ru.cherfam.dash",
+  "appName": "Дашборд",
+  "webDir": "www",
+  "server": {
+    "url": "https://dash.cherfam.ru",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#F4F7F9",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DEFAULT",
+      "backgroundColor": "#F4F7F9"
+    }
+  }
+}
